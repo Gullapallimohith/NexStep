@@ -224,12 +224,12 @@ function Invoke-Git {
 }
 
 function Get-DaemonProcesses {
-    $matches = @()
+    $foundProcs = New-Object System.Collections.Generic.List[object]
     try {
         $procs = Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe' OR Name = 'pwsh.exe'" -ErrorAction SilentlyContinue
         foreach ($p in $procs) {
             if ($p.CommandLine -and $p.CommandLine -match '(?i)(^|\s)-File\s+["'']?[^"'']*auto-sync\.ps1["'']?(\s|$)' -and $p.CommandLine -notlike "*-RunOnce*") {
-                $matches += $p
+                $foundProcs.Add($p)
             }
         }
     } catch {
@@ -239,10 +239,10 @@ function Get-DaemonProcesses {
             if ($rawPid -match '^\d+$') {
                 $proc = Get-Process -Id ([int]$rawPid) -ErrorAction SilentlyContinue
                 if ($proc) {
-                    $matches += [pscustomobject]@{ ProcessId = $proc.Id; CommandLine = "auto-sync.ps1" }
+                    $foundProcs.Add([pscustomobject]@{ ProcessId = $proc.Id; CommandLine = "auto-sync.ps1" })
                 }
             }
         }
     }
-    return $matches
+    return $foundProcs.ToArray()
 }
