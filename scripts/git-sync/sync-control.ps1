@@ -35,8 +35,21 @@ function Start-SyncDaemon {
         return
     }
 
-    $vbsPath = Join-Path $Script:SyncScriptDir "start-hidden.vbs"
-    Start-Process -FilePath "wscript.exe" -ArgumentList "//B //Nologo `"$vbsPath`"" -WorkingDirectory $Script:RepoRoot -WindowStyle Hidden
+    $startedByTask = $false
+    try {
+        $task = Get-ScheduledTask -TaskName $Script:TaskName -ErrorAction SilentlyContinue
+        if ($task -and $task.State -ne "Disabled") {
+            Start-ScheduledTask -TaskName $Script:TaskName -ErrorAction Stop
+            $startedByTask = $true
+        }
+    } catch {
+        $startedByTask = $false
+    }
+
+    if (-not $startedByTask) {
+        $vbsPath = Join-Path $Script:SyncScriptDir "start-hidden.vbs"
+        Start-Process -FilePath "wscript.exe" -ArgumentList "//B //Nologo `"$vbsPath`"" -WorkingDirectory $Script:RepoRoot -WindowStyle Hidden
+    }
 
     # Wait up to 6 seconds for daemon PID registration
     $startedPid = $null
