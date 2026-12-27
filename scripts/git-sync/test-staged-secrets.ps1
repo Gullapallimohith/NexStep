@@ -1,4 +1,4 @@
-﻿<#
+<#
 .SYNOPSIS
     Scans Git staged files for forbidden sensitive files and leaked credentials.
 .DESCRIPTION
