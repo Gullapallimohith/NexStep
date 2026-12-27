@@ -228,7 +228,7 @@ function Get-DaemonProcesses {
     try {
         $procs = Get-CimInstance Win32_Process -Filter "Name = 'powershell.exe' OR Name = 'pwsh.exe'" -ErrorAction SilentlyContinue
         foreach ($p in $procs) {
-            if ($p.CommandLine -and $p.CommandLine -like "*auto-sync.ps1*" -and $p.CommandLine -notlike "*-RunOnce*") {
+            if ($p.CommandLine -and $p.CommandLine -match '(?i)(^|\s)-File\s+["'']?[^"'']*auto-sync\.ps1["'']?(\s|$)' -and $p.CommandLine -notlike "*-RunOnce*") {
                 $matches += $p
             }
         }
