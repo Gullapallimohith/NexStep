@@ -84,12 +84,41 @@ NEXTSTEP/
 │   ├── utils/              # Core matching, ATS scoring & suggestion logic
 │   ├── App.tsx             # Application router and state initialization
 │   └── main.tsx            # React entry point
+├── scripts/
+│   └── git-sync/           # Windows background GitHub auto-sync & secret scanner
 ├── index.html
 ├── package.json
 ├── tailwind.config.js
 ├── tsconfig.json
 └── vite.config.ts
 ```
+
+---
+
+## Automatic GitHub Synchronization (Windows)
+
+This repository includes a persistent background GitHub synchronization system under `scripts/git-sync/` designed for Windows:
+
+- **Change Detection & Debounce:** Watches file creations, modifications, renames, and deletions and waits **60 seconds** without further edits before syncing.
+- **Safety & Conflict Protection:** Checks remote `origin/main` before pushing, avoids empty/duplicate commits, never force-pushes, stops and preserves a clean working tree on merge conflicts, and retries automatically once internet connectivity returns.
+- **Secret Scanning:** Runs `scripts/git-sync/test-staged-secrets.ps1` before every commit to block `.env` files (while preserving `.env.example`), private keys, credentials, database files, logs, build outputs, and detected API tokens.
+- **Authentication:** Uses **Git Credential Manager** (no credentials stored in scripts).
+
+### Service Commands
+
+Run from the repository root:
+
+```cmd
+.\scripts\git-sync\sync.cmd status
+.\scripts\git-sync\sync.cmd start
+.\scripts\git-sync\sync.cmd stop
+.\scripts\git-sync\sync.cmd restart
+.\scripts\git-sync\sync.cmd disable
+.\scripts\git-sync\sync.cmd enable
+.\scripts\git-sync\sync.cmd sync-now
+```
+
+Local synchronization logs and runtime state are stored in `.git-sync-runtime/` (excluded from Git via `.gitignore`).
 
 ---
 
