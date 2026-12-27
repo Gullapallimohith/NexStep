@@ -1,0 +1,228 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+@config "../tailwind.config.js";
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #08090B;
+    color: #F3F4F6;
+  }
+
+  body {
+    background-color: #08090B;
+    color: #F3F4F6;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overflow-y: auto;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@layer components {
+  /* Floating Glassmorphic Cards */
+  .card-base {
+    background: rgba(20, 20, 24, 0.65);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease;
+  }
+  
+  .card-base:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.16);
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.45);
+  }
+
+  /* Elevated Glass Card */
+  .glass-card {
+    background: rgba(26, 26, 32, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 1.25rem;
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.4);
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  }
+
+  .glass-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 255, 255, 0.18);
+  }
+
+  /* Highlighted Orange Glow Glass Card */
+  .glass-card-highlight {
+    background: linear-gradient(135deg, rgba(30, 24, 22, 0.85) 0%, rgba(20, 20, 24, 0.75) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 120, 40, 0.35);
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35), 0 0 25px rgba(249, 115, 22, 0.12);
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  }
+
+  .glass-card-highlight:hover {
+    transform: translateY(-4px);
+    border-color: rgba(255, 120, 40, 0.6);
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.45), 0 0 35px rgba(249, 115, 22, 0.22);
+  }
+
+  /* Subtle Purple Glow Glass Card (Interviews / Assessment) */
+  .glass-card-purple {
+    background: linear-gradient(135deg, rgba(28, 20, 38, 0.85) 0%, rgba(20, 20, 24, 0.75) 100%);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(168, 85, 247, 0.30);
+    border-radius: 1.25rem;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35), 0 0 25px rgba(168, 85, 247, 0.10);
+    transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease;
+  }
+
+  .glass-card-purple:hover {
+    transform: translateY(-4px);
+    border-color: rgba(168, 85, 247, 0.55);
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.45), 0 0 35px rgba(168, 85, 247, 0.20);
+  }
+
+  /* Floating Hero Widget Badge */
+  .hero-floating-widget {
+    background: rgba(18, 20, 26, 0.75);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+    border-radius: 1rem;
+    transition: transform 200ms ease, border-color 200ms ease;
+  }
+
+  .hero-floating-widget:hover {
+    transform: translateY(-2px);
+    border-color: rgba(255, 255, 255, 0.22);
+  }
+
+  /* Primary Button with Warm Orange Glow */
+  .btn-primary {
+    background: linear-gradient(135deg, #F97316 0%, #EA580C 100%);
+    color: #ffffff;
+    font-weight: 600;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.875rem;
+    transition: all 200ms ease;
+    box-shadow: 0 0 20px rgba(249, 115, 22, 0.25);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    cursor: pointer;
+  }
+
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #fb923c 0%, #ea580c 100%);
+    box-shadow: 0 0 30px rgba(249, 115, 22, 0.45);
+    transform: translateY(-2px);
+  }
+
+  .btn-primary:active {
+    transform: translateY(0);
+  }
+
+  /* Secondary Button */
+  .btn-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    color: #F3F4F6;
+    font-weight: 500;
+    padding: 0.625rem 1.25rem;
+    border-radius: 0.875rem;
+    transition: all 200ms ease;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.09);
+    border-color: rgba(255, 255, 255, 0.20);
+    color: #ffffff;
+    transform: translateY(-2px);
+  }
+
+  .btn-secondary:active {
+    transform: translateY(0);
+  }
+
+  /* Input Fields */
+  .input-base {
+    background: rgba(13, 15, 18, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    border-radius: 0.75rem;
+    padding: 0.625rem 1rem;
+    color: #F3F4F6;
+    outline: none;
+    transition: all 200ms ease;
+  }
+
+  .input-base:focus {
+    border-color: rgba(249, 115, 22, 0.6);
+    box-shadow: 0 0 15px rgba(249, 115, 22, 0.2);
+  }
+}
+
+/* Custom Scrollbar for Dark SaaS Theme */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: #08090B; 
+}
+::-webkit-scrollbar-thumb {
+  background: #1F242D; 
+  border-radius: 9999px;
+  border: 2px solid #08090B;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2E3543; 
+}
+
+/* Subtle Floating Animation */
+@keyframes subtleFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.animate-subtle-float {
+  animation: subtleFloat 5s ease-in-out infinite;
+}
+
+/* Accessibility: Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .card-base:hover,
+  .glass-card:hover,
+  .glass-card-highlight:hover,
+  .glass-card-purple:hover,
+  .hero-floating-widget:hover,
+  .btn-primary:hover,
+  .btn-secondary:hover {
+    transform: none !important;
+  }
+}
